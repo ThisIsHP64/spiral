@@ -1,0 +1,26 @@
+# apple firmware and anything derived from it must never be committed
+assets/firmware/
+*.ipsw
+*.dmg
+*.img
+
+# third party sources kept locally for reference
+assets/AssistantX/
+
+# build output
+.theos/
+packages/
+obj/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# local secrets and machine specific config
+.env
+.env.*
+*.local
+
+# generated link stubs
+sdkcompat/out/
+
