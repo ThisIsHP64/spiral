@@ -2,7 +2,7 @@
 """renders spiral's own icon in the ios 5 settings style: brushed metal tile, mint glossy spiral.
 
 everything is drawn from geometry at a large size and scaled down, so the output is reproducible
-and contains no third party artwork. usage: make_icon.py OUT_DIR [--preview FILE]
+and contains no third party artwork. usage: make_icon.py OUT_DIR [--readme FILE] [--preview FILE]
 """
 from __future__ import annotations
 
@@ -105,11 +105,14 @@ def render() -> Image.Image:
     return icon
 
 
-def write(out_dir: Path, preview: Path | None) -> None:
+def write(out_dir: Path, preview: Path | None, readme: Path | None = None) -> None:
     master = render()
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, size in OUTPUTS.items():
         master.resize((size, size), Image.LANCZOS).save(out_dir / name, optimize=True)
+    if readme:
+        # twice the displayed size so it stays sharp on high density screens
+        master.resize((256, 256), Image.LANCZOS).save(readme, optimize=True)
     if preview:
         sheet = Image.new("RGBA", (900, 420), (239, 239, 244, 255))
         sheet.alpha_composite(master.resize((340, 340), Image.LANCZOS), (30, 40))
@@ -128,5 +131,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("out_dir", type=Path)
     p.add_argument("--preview", type=Path)
+    p.add_argument("--readme", type=Path)
     a = p.parse_args()
-    write(a.out_dir, a.preview)
+    write(a.out_dir, a.preview, a.readme)

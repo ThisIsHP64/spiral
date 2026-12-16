@@ -37,7 +37,7 @@ All the text a user sees lives in four files. After editing any of them, rebuild
 The icon is drawn by `tools/icon/make_icon.py`, an original brushed-metal tile with a mint spiral and no third-party artwork. The script renders the shapes at 1024 px and scales them down into the pane bundle:
 
 ```bash
-python3 tools/icon/make_icon.py prefs/Resources
+python3 tools/icon/make_icon.py prefs/Resources --readme docs/icon.png
 ```
 
-It writes `icon.png` (29 px) and `icon@2x.png` (58 px) for the Settings row, and `package-icon.png` (64 px) for the package page. The Settings row names `icon.png` in its PreferenceLoader plist, and iOS picks the `@2x` file on retina devices. The control file's `Icon:` field points at the package icon on the device. Colours, spiral turns and stroke width are constants at the top of the script, and the output is identical every time it runs.
+It writes `icon.png` (29 px) and `icon@2x.png` (58 px) for the Settings row, and `package-icon.png` (64 px) for the package page, plus the 256 px `docs/icon.png` the README shows. The Settings row names `icon.png` in its PreferenceLoader plist, and iOS picks the `@2x` file on retina devices. The control file's `Icon:` field points at the package icon on the device. Colours, spiral turns and stroke width are constants at the top of the script, and the output is identical every time it runs.
