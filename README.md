@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/icon.png" width="128" height="128" alt="Spiral icon"></p>
 
-# Spiral
+<h1 align="center">Spiral</h1>
 
-Siri enabler for non-Siri devices on iOS 5.1.1.
+<p align="center">Siri enabler for non-Siri devices on iOS 5.1.1.</p>
 
 Spiral turns on the iPhone 4S's Siri client on devices Apple never enabled it for. Siri's files come straight from Apple to the device, out of Apple's iPhone 4S restore image, and [AssistantX](http://cydia.skyglow.es/depictions/com.skyglow.assistantx/depictions/index.html) answers Siri's requests in place of Apple's dead servers.
 
@@ -97,5 +97,9 @@ I built Spiral with the assistance of Claude Code. If you do not want to use it 
 - TLSFix by nfzerox and Requis, which lets iOS 5 make modern TLS connections
 
 Both are available from the Skyglow repo (`http://cydia.skyglow.es`).
+
+## License
+
+Spiral is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
 
 Siri, iPhone, iPod touch, and iOS are trademarks of Apple Inc. Spiral isn't affiliated with or endorsed by Apple.
