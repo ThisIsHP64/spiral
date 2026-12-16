@@ -1,0 +1,9 @@
+#!/bin/sh
+launchctl unload /Library/LaunchDaemons/com.spiral.installer.plist 2>/dev/null
+case "$1" in
+remove|purge)
+	# without the tweak the siri files would be inert, but they are removed so the system returns to stock
+	/usr/libexec/spirald --remove || echo "Spiral: removing Siri's files failed, see /Library/Spiral/spirald.log"
+	;;
+esac
+exit 0

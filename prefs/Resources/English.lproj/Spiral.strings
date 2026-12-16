@@ -1,0 +1,40 @@
+/*
+ * every string the spiral pane shows in settings. edit the text on the right; keep the keys on the left.
+ * the only placeholder is %d in STATUS_DOWNLOADING_PERCENT, and a literal percent sign there is written %%.
+ * to translate, copy this folder to another .lproj folder, such as French.lproj, and translate the right side.
+ */
+
+/* the group above the status row, and the explanation under it */
+"SIRI_GROUP_TITLE" = "Siri";
+"ABOUT_FOOTER" = "Spiral installs Siri from Apple's iPhone 4S iOS 5.1.1 restore image. The image is downloaded from Apple to this device, about 750 MB, so use Wi-Fi and keep the device charging.";
+
+/* the status row */
+"STATUS_LABEL" = "Status";
+"STATUS_DOWNLOADING_PERCENT" = "Downloading %d%%";
+"STATUS_DOWNLOADING" = "Downloading";
+"STATUS_INSTALLING" = "Installing";
+"STATUS_REMOVING" = "Removing";
+"STATUS_INSTALLED" = "Installed";
+"STATUS_FAILED" = "Failed";
+"STATUS_NOT_INSTALLED" = "Not installed";
+
+/* buttons */
+"BUTTON_INSTALL" = "Install Siri";
+"BUTTON_REMOVE" = "Remove Siri";
+"BUTTON_CANCEL" = "Cancel";
+"BUTTON_RESPRING" = "Restart SpringBoard";
+"RESPRING_FOOTER" = "SpringBoard needs a restart to finish.";
+
+/* alerts */
+"ALERT_CANCEL" = "Cancel";
+"ALERT_OK" = "OK";
+"WIFI_TITLE" = "Wi-Fi Required";
+"WIFI_MESSAGE" = "Installing downloads about 750 MB from Apple. Connect to Wi-Fi first.";
+"INSTALL_TITLE" = "Install Siri?";
+"INSTALL_MESSAGE" = "This will download about 750 MB from Apple and can take a while. Keep Settings open or come back later.";
+"INSTALL_CONFIRM" = "Install";
+"REMOVE_TITLE" = "Remove Siri?";
+"REMOVE_MESSAGE" = "Siri's files are deleted. You can install them again later.";
+"REMOVE_CONFIRM" = "Remove";
+"ERROR_TITLE" = "Spiral";
+"REQUEST_FAILED" = "Could not send the request to the installer.";

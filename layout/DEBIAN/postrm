@@ -1,0 +1,11 @@
+#!/bin/sh
+case "$1" in
+remove|purge)
+	# the install record is kept if siri's files could not be removed, so a reinstall can finish the job
+	if [ ! -e /Library/Spiral/installed ] && [ ! -e /Library/Spiral/removing ]; then
+		rm -rf /Library/Spiral
+	fi
+	rm -rf /var/mobile/Library/Spiral /var/root/Library/Caches/Spiral
+	;;
+esac
+exit 0

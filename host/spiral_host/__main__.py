@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-from . import manifest, simulate
+from . import binmanifest, manifest, simulate
 from .errors import FormatError
 
 
@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--key-file", type=Path, required=True)
     b.add_argument("--work", type=Path, required=True, help="scratch directory for the extracted rootfs dmg")
     b.add_argument("--out", type=Path, required=True)
+    b.add_argument("--out-bin", type=Path, help="also write the binary manifest the device parses")
 
     v = sub.add_parser("verify", help="rebuild every entry from the manifest the way the device will")
     v.add_argument("--ipsw", type=Path, required=True)
@@ -40,6 +41,9 @@ def main(argv: list[str] | None = None) -> int:
             result = manifest.build(args.ipsw, _read_key(args.key_file), args.work)
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(result, separators=(",", ":")))
+            if args.out_bin:
+                args.out_bin.parent.mkdir(parents=True, exist_ok=True)
+                args.out_bin.write_bytes(binmanifest.encode(result))
             print(json.dumps(result["stats"]), f"stream_end={result['member']['stream_end']}")
         else:
             data = json.loads(args.manifest.read_text())

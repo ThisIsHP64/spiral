@@ -44,6 +44,12 @@ TREES = (
     "/System/Library/AccessibilityBundles/Stocks-Assistant.axbundle",
     "/System/Library/AccessibilityBundles/WAAnswer-Assistant.axbundle",
     "/System/Library/AccessibilityBundles/WeatherAssistantUI-Assistant.axbundle",
+    # localizations the 4s added to a framework whose other folders every device already has
+    "/System/Library/PrivateFrameworks/AssistantUI.framework/de.lproj",
+    "/System/Library/PrivateFrameworks/AssistantUI.framework/en_AU.lproj",
+    "/System/Library/PrivateFrameworks/AssistantUI.framework/en_GB.lproj",
+    "/System/Library/PrivateFrameworks/AssistantUI.framework/fr.lproj",
+    "/System/Library/PrivateFrameworks/AssistantUI.framework/ja.lproj",
 )
 
 # single files whose parent directories already exist on every target device
@@ -51,6 +57,17 @@ FILES = (
     "/Applications/Preferences.app/5.0~General Assistant.plist",
     "/Applications/Preferences.app/5.0~Passcode Lock Assistant.plist",
     "/Applications/Preferences.app/5.0~Restrictions-Assistant.plist",
+)
+
+# per segment shell patterns for files dropped into existing folders, such as one strings file
+# in every language folder; each must match at least one file so a typo cannot pass silently
+FILE_GLOBS = (
+    "/Applications/Preferences.app/*.lproj/5.0~General Assistant.strings",
+    "/Applications/Preferences.app/*.lproj/5.0~Passcode Lock Assistant.strings",
+    "/Applications/Preferences.app/*.lproj/5.0~Restrictions-Assistant.strings",
+    "/System/Library/PrivateFrameworks/Preferences.framework/*.lproj/AssistantShared.strings",
+    "/System/Library/CoreServices/SpringBoard.app/*.lproj/Assistant.strings",
+    "/System/Library/CoreServices/SpringBoard.app/Assistant*",
 )
 
 CACHE_PATH = "/System/Library/Caches/com.apple.dyld/dyld_shared_cache_armv7"

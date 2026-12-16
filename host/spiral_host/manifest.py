@@ -5,6 +5,7 @@ keep, how to expand them, and how to rebuild each file from volume byte ranges.
 """
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import plistlib
 from dataclasses import dataclass
@@ -118,11 +119,32 @@ def collect_entries(vol: hfs.HfsVolume, cache_images: set[str]) -> tuple[list[di
             add(entry)
     for path in payload.FILES:
         add(vol.lookup(path))
+    for pattern in payload.FILE_GLOBS:
+        matches = glob_files(vol, pattern)
+        if not matches:
+            raise FormatError(f"payload pattern matched no files: {pattern}")
+        for entry in matches:
+            add(entry)
 
     unresolved = [p for p in missing_executables if p not in cache_images]
     if unresolved:
         raise FormatError(f"bundle executables found neither on disk nor in the cache list: {unresolved}")
     return entries, missing_executables
+
+
+def glob_files(vol: hfs.HfsVolume, pattern: str) -> list[hfs.Entry]:
+    """regular files whose path matches pattern segment by segment, sorted by path."""
+    parts = pattern.strip("/").split("/")
+    fixed = next((i for i, p in enumerate(parts) if any(c in p for c in "*?[")), len(parts))
+    root = "/" + "/".join(parts[:fixed])
+    found = []
+    for entry in vol.walk(root):
+        if entry.is_dir or entry.is_symlink:
+            continue
+        segs = vol.path_of(entry).strip("/").split("/")
+        if len(segs) == len(parts) and all(fnmatch.fnmatchcase(a, b) for a, b in zip(segs, parts)):
+            found.append(entry)
+    return sorted(found, key=vol.path_of)
 
 
 def _cache_spans(vol: hfs.HfsVolume, cache_entry: hfs.Entry, offset: int, length: int) -> list[tuple[int, int]]:

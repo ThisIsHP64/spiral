@@ -1,0 +1,11 @@
+#!/bin/sh
+# the request folder belongs to mobile so the settings pane can write to it without privileges
+mkdir -p /var/mobile/Library/Spiral
+chown mobile:mobile /var/mobile/Library/Spiral
+chmod 0755 /var/mobile/Library/Spiral
+chown root:wheel /Library/Spiral /Library/Spiral/manifest.spmf /usr/libexec/spirald
+chmod 0755 /Library/Spiral /usr/libexec/spirald
+chmod 0644 /Library/Spiral/manifest.spmf /Library/LaunchDaemons/com.spiral.installer.plist
+launchctl unload /Library/LaunchDaemons/com.spiral.installer.plist 2>/dev/null
+launchctl load /Library/LaunchDaemons/com.spiral.installer.plist
+exit 0

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.spiral.installer</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/libexec/spirald</string>
+	</array>
+	<key>WatchPaths</key>
+	<array>
+		<string>/var/mobile/Library/Spiral</string>
+	</array>
+	<key>UserName</key>
+	<string>root</string>
+</dict>
+</plist>

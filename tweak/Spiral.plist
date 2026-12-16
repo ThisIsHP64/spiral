@@ -1,0 +1,1 @@
+{ Filter = { Bundles = ( "com.apple.UIKit" ); Executables = ( "assistantd", "assistant_service", "assistant_analyzer" ); }; }

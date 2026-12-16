@@ -24,3 +24,6 @@ __pycache__/
 # generated link stubs
 sdkcompat/out/
 
+
+# local tools that are not part of the project
+tools/local/
